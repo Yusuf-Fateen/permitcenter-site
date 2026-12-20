@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PermitCenter</title>
+<meta name="claude:search" content="PermitCenter landing page for a permit platform that gives applicants one place to prepare, file and track building permits, and gives cities and counties complete, pre-checked applications. Slate blue design with a layered floor-plan illustration, an approved stamp, floating status cards, a live-style permit timeline, and a book-a-demo form. Similar to a modern govtech or SaaS startup homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1624);--ink:light-dark(#0f1f35,#edf2f9);--soft:light-dark(#4b6383,#a7bad4);--line:light-dark(#dfe7f1,#22344c);--card:light-dark(#ffffff,#132238);--wash:light-dark(#f4f8fd,#101d30);--b1:#0f2a4d;--b2:#24507f;--b3:#4f8bd6;--b4:#a9cbf5;--deep:#0d2240}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.05;margin:0 0 .45em;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4.2vw,48px);font-weight:800}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--b2);color:#fff;box-shadow:0 10px 24px rgba(36,80,127,.28)}.btn.p:hover{background:var(--b1)}
+.btn.w{background:#fff;color:var(--b1);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn.g{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28)}.btn.g:hover{background:rgba(255,255,255,.16)}
+:focus-visible{outline:3px solid var(--b4);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:radial-gradient(1200px 600px at 80% 10%,#2f62a0 0%,rgba(47,98,160,0) 60%),linear-gradient(160deg,#173a66 0%,#0d2240 70%);color:#fff;position:relative;overflow:hidden}
+.top{--mx:70%;--my:30%;--gx:0px;--gy:0px}
+.top::before{content:"";position:absolute;inset:-60px;background-position:var(--gx) var(--gy);background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 30%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);pointer-events:none}
+.navwrap{position:sticky;top:0;z-index:10}
+.glow{position:absolute;inset:-60px;pointer-events:none;background-image:radial-gradient(circle at calc(var(--mx) + 60px) calc(var(--my) + 60px),rgba(120,175,240,.28) 0,rgba(120,175,240,0) 260px),linear-gradient(rgba(169,203,245,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(169,203,245,.55) 1px,transparent 1px);background-size:100% 100%,44px 44px,44px 44px;background-position:0 0,var(--gx) var(--gy),var(--gx) var(--gy);-webkit-mask-image:radial-gradient(circle at calc(var(--mx) + 60px) calc(var(--my) + 60px),#000 0,rgba(0,0,0,.35) 120px,transparent 240px);mask-image:radial-gradient(circle at calc(var(--mx) + 60px) calc(var(--my) + 60px),#000 0,rgba(0,0,0,.35) 120px,transparent 240px);opacity:0;transition:opacity .4s}
+.top.live .glow{opacity:1}
+.stage{transition:transform .1s linear}
+nav{background:rgba(13,34,64,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:72px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:800;font-size:20px;color:#fff;text-decoration:none;margin-right:auto}
+nav a.l{color:#fff;text-decoration:none;opacity:.78;font-weight:500;transition:opacity .2s}
+nav a.l:hover{opacity:1}
+@media(max-width:720px){nav a.l{display:none}}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:22px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--b4);box-shadow:0 0 0 4px rgba(169,203,245,.25)}
+.hero h1{font-size:clamp(42px,6.4vw,52px);font-weight:800}
+.hero h1 span{display:block;color:var(--b4)}
+.hero p{font-size:19px;color:rgba(255,255,255,.82)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.who{margin-top:34px;font-size:14px;color:rgba(255,255,255,.6)}
+.stage{position:relative}
+.art{width:100%;height:auto;display:block}
+@keyframes stamp{0%{transform:translate(388px,150px) rotate(-14deg) scale(2.4);opacity:0}55%{opacity:1}100%{transform:translate(388px,150px) rotate(-14deg) scale(1);opacity:1}}
+.stamp{animation:stamp .75s cubic-bezier(.2,1.5,.45,1) .7s both}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:var(--b1);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 18px 40px rgba(5,15,35,.35);animation:float 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:#4b6383;font-size:13px}
+.chip b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.c1{left:-2%;top:8%}.c2{right:-1%;bottom:6%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:520px){.chip{font-size:13px;padding:8px 10px}.c1{left:0;top:0}.c2{right:0;bottom:0}}
+</style>
+<div class="navwrap">
+ <nav>
+  <div class="wrap">
+   <a class="logo" href="#top" aria-label="PermitCenter home">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9.5 23V9h7.8a4.6 4.6 0 0 1 0 9.2h-4.4" fill="none" stroke="#24507f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="23" cy="23" r="2.6" fill="#4f8bd6"/></svg>
+    PermitCenter
+   </a>
+   <a class="l" href="#how">Product</a>
+   <a class="l" href="#track">Tracking</a>
+   <a class="l" href="#gov">For government</a>
+   <a class="btn w" href="#demo" style="min-height:44px;padding:0 18px">Book a demo</a>
+  </div>
+ </nav>
+</div>
+<div class="top">
+ <div class="glow" aria-hidden="true"></div>
+ <header id="top" class="band" style="padding-top:clamp(36px,6vw,80px)">
+  <div class="wrap hero">
+   <div>
+    <span class="kick"><i></i>Now booking pilots for 2027</span>
+    <h1>Permits, <span>without the wait.</span></h1>
+    <p>One place to prepare, file and track every permit. Applicants submit complete applications the first time, and cities and counties review them faster.</p>
+    <div class="acts">
+     <a class="btn w" href="#demo">Book a demo</a>
+     <a class="btn g" href="#how">See how it works</a>
+    </div>
+    <p class="who">For contractors, architects, developers, and city and county permitting teams.</p>
+   </div>
+   <div class="stage">
+    <svg class="art" viewBox="0 0 620 470" role="img" aria-label="A floor plan sheet with an approved stamp">
+     <defs>
+      <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eef9"/></linearGradient>
+      <linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6ca8"/><stop offset="1" stop-color="#1f4675"/></linearGradient>
+     </defs>
+     <ellipse cx="310" cy="452" rx="250" ry="14" fill="#050f23" opacity=".35"/>
+     <g transform="rotate(4 320 240)"><rect x="92" y="52" width="460" height="380" rx="12" fill="url(#bk)" opacity=".9"/></g>
+     <g transform="rotate(-3 300 230)">
+      <rect x="60" y="34" width="470" height="390" rx="12" fill="url(#sh)"/>
+      <rect x="60" y="34" width="470" height="46" rx="12" fill="#d7e5f7"/>
+      <rect x="60" y="66" width="470" height="14" fill="#d7e5f7"/>
+      <text x="86" y="63" font-family="Sora,sans-serif" font-weight="700" font-size="14" fill="#0f2a4d">SHEET A-101 · FLOOR PLAN</text>
+      <circle cx="500" cy="57" r="6" fill="#4f8bd6"/>
+      <g stroke="#24507f" stroke-width="5.5" fill="none" stroke-linejoin="round">
+       <rect x="100" y="112" width="320" height="250"/>
+       <path d="M260 112v120M100 232h180M330 232v130"/>
+      </g>
+      <g stroke="#24507f" stroke-width="2" fill="none" opacity=".55">
+       <path d="M260 232a40 40 0 0 0 40 -40M100 302a36 36 0 0 1 36 36"/>
+       <path d="M100 388h320M100 383v10M420 383v10"/>
+      </g>
+      <g fill="#24507f" opacity=".12"><rect x="104" y="116" width="152" height="112"/><rect x="334" y="236" width="82" height="122"/></g>
+      <text x="242" y="405" font-family="Inter,sans-serif" font-size="13" fill="#4b6383">32'-0"</text>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#4b6383"><text x="150" y="178">Living</text><text x="300" y="178">Bedroom</text><text x="160" y="302">Kitchen</text><text x="352" y="302">Bath</text></g>
+      <g class="stamp" transform="translate(388 150) rotate(-14)">
+       <circle r="64" fill="rgba(79,139,214,.08)" stroke="#2f6fbf" stroke-width="5"/>
+       <circle r="54" fill="none" stroke="#2f6fbf" stroke-width="1.8"/>
+       <text text-anchor="middle" y="8" font-family="Sora,sans-serif" font-weight="800" font-size="21" fill="#2f6fbf" letter-spacing="1">APPROVED</text>
+      </g>
+     </g>
+    </svg>
+    <div class="chip c1"><b style="background:#e6f0fc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24507f" stroke-width="2.6" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></b><span>Application complete<small>All 6 documents checked</small></span></div>
+    <div class="chip c2"><b style="background:#e6f0fc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24507f" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></b><span>Inspection scheduled<small>Framing · Thu 9:00 AM</small></span></div>
+   </div>
+  </div>
+ </header>
+</div>
+
+<style>
+#how .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+@media(max-width:880px){#how .grid{grid-template-columns:minmax(0,1fr)}}
+.f{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.f:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(15,42,77,.12);border-color:transparent}
+.f h3{font-size:22px}
+.f p{color:var(--soft);margin:0}
+.ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(140deg,#3a6ca8,#16365f);display:grid;place-items:center;margin-bottom:22px;box-shadow:0 10px 20px rgba(36,80,127,.25)}
+</style>
+<section id="how" class="band">
+ <div class="wrap">
+  <h2>One front door for every permit</h2>
+  <p class="lead">Most permit delays come from incomplete applications, unclear requirements and rounds of corrections. PermitCenter fixes the process before it ever reaches the counter.</p>
+  <div class="grid">
+   <div class="f"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>Know what you need</h3><p>Describe the project and location. Get the permits, documents, fees and review path for that jurisdiction.</p></div>
+   <div class="f"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></div><h3>Submit it right</h3><p>One guided application, checked for completeness and common issues before it's filed, so it doesn't bounce back.</p></div>
+   <div class="f"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h3>Track every stage</h3><p>See where each permit stands, what's next, and what you need to do, from submission to final inspection.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#track{background:var(--wash)}
+.tg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.tg{grid-template-columns:minmax(0,1fr)}}
+.trk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 70px rgba(15,42,77,.10)}
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.th b{font-family:Sora,sans-serif;font-size:20px}
+.th span{color:var(--soft);font-size:14px}
+.pct{font-size:14px;color:var(--soft);margin-bottom:12px}
+.rail{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:24px}
+.rail i{display:block;height:100%;width:71%;border-radius:5px;background:linear-gradient(90deg,#24507f,#4f8bd6);animation:fill 1.6s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes fill{from{width:0}}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.tl li:first-child{border-top:0}
+.tl .d{width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--line)}
+.tl .ok .d{background:#24507f}
+.tl .now .d{background:#4f8bd6;box-shadow:0 0 0 5px rgba(79,139,214,.22)}
+.tl b{display:block;font-weight:600}
+.tl small{color:var(--soft);font-size:14px}
+.tl time{color:var(--soft);font-size:13px;white-space:nowrap}
+.smp{font-size:13px;color:var(--soft);margin:14px 0 0}
+</style>
+<section id="track" class="band">
+ <div class="wrap tg">
+  <div>
+   <h2>Know exactly where it stands</h2>
+   <p class="lead">No more calling the counter for updates. Every application shows its stage, the next step, and anything that needs your attention, in plain language.</p>
+  </div>
+  <div class="trk">
+   <div class="th"><b>Detached ADU · 840 sq ft</b><span>Building permit</span></div>
+   <div class="pct">Stage 5 of 7 · Approved</div>
+   <div class="rail"><i></i></div>
+   <ul class="tl" id="tl"></ul>
+   <p class="smp">Sample application shown for illustration.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#gov{background:linear-gradient(160deg,#173a66 0%,#0d2240 80%);color:#fff}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:880px){.gg{grid-template-columns:minmax(0,1fr)}}
+#gov .lead{color:rgba(255,255,255,.78)}
+.gl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.gl li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px 22px;transition:background .25s}
+.gl li:hover{background:rgba(255,255,255,.1)}
+.gl b{display:block;font-family:Sora,sans-serif;font-size:19px;margin-bottom:4px}
+.gl span{color:rgba(255,255,255,.72)}
+</style>
+<section id="gov" class="band">
+ <div class="wrap gg">
+  <div>
+   <h2>Built for the counter, too</h2>
+   <p class="lead">Permit staff lose hours to incomplete applications, status calls and correction rounds. PermitCenter delivers complete, pre-checked applications in the format your team already uses.</p>
+   <a class="btn w" href="#demo">Talk to us about a pilot</a>
+  </div>
+  <ul class="gl">
+   <li><b>Complete on day one</b><span>Required documents and fields checked before submission.</span></li>
+   <li><b>Fewer status calls</b><span>Applicants see their stage and next step without calling the counter.</span></li>
+   <li><b>No rip-and-replace</b><span>Works alongside the permitting system you run today.</span></li>
+  </ul>
+ </div>
+</section>
+
+<style>
+#demo .dg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:880px){#demo .dg{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:18px;box-shadow:0 30px 70px rgba(15,42,77,.12)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--b3);box-shadow:0 0 0 4px rgba(79,139,214,.18)}
+textarea{min-height:120px;resize:vertical}
+#ok{display:none;border-radius:12px;padding:14px 16px;font-weight:600}
+.hp{position:absolute;left:-9999px}
+.perks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:flex-start;color:var(--soft)}
+.perks svg{flex:none;margin-top:3px}
+</style>
+<section id="demo" class="band">
+ <div class="wrap dg">
+  <div>
+   <h2>Book a demo</h2>
+   <p class="lead">See how PermitCenter works for your projects or your department. Tell us a little about you, and we'll follow up to find a time.</p>
+   <ul class="perks">
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f8bd6" stroke-width="2.6" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>A 20-minute walkthrough tailored to your permit types</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f8bd6" stroke-width="2.6" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Pilot options for cities and counties in 2027</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f8bd6" stroke-width="2.6" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>No commitment</li>
+   </ul>
+  </div>
+  <form id="f" novalidate>
+   <div class="two">
+    <div><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+   </div>
+   <div class="two">
+    <div><label for="org">Organization</label><input id="org" name="organization" autocomplete="organization"></div>
+    <div><label for="role">I am a</label><select id="role" name="role"><option>Contractor</option><option>Architect or designer</option><option>Developer or builder</option><option>City or county staff</option><option>Homeowner</option><option>Other</option></select></div>
+   </div>
+   <div><label for="msg">What would you like to see?</label><textarea id="msg" name="message" placeholder="Permit types, jurisdictions, volume, anything helpful"></textarea></div>
+   <input class="hp" id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn p" id="go" type="submit">Request a demo</button>
+   <div id="ok" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:30px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer b{font-family:Sora,sans-serif;color:var(--ink)}
+</style>
+<footer>
+ <div class="wrap">
+  <span><b>PermitCenter</b> · permitcenter.org</span>
+  <span>© 2026 PermitCenter. Not a government agency.</span>
+ </div>
+</footer>
+
+<script>
+{
+// Demo requests are forwarded to this address via FormSubmit (formsubmit.co).
+const EMAIL="fateen.yusuf@gmail.com";
+const $=i=>document.getElementById(i);
+const T=[
+ ["ok","Application submitted","Complete on first submission","Jan 6"],
+ ["ok","Intake check passed","All required documents on file","Jan 7"],
+ ["ok","Plan review","Building, planning and fire reviews","Jan 21"],
+ ["ok","Corrections resolved","One note on egress window, revised","Jan 28"],
+ ["now","Approved","Permit ready to print and post on site","Feb 2"],
+ ["","Inspections","Foundation, framing, final",""],
+ ["","Final","Certificate of completion",""]
+];
+$("tl").innerHTML=T.map(([c,a,b,d])=>`<li class="${c}"><span class="d"></span><div><b>${a}</b><small>${b}</small></div><time>${d}</time></li>`).join('');
+
+const top=document.querySelector(".top"),stage=document.querySelector(".stage");
+if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ let tx=0,ty=0,cx=0,cy=0,raf=0;
+ const tick=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;const r=top.getBoundingClientRect(),dx=cx-r.width/2,dy=cy-r.height/2;
+  top.style.setProperty("--mx",cx+"px");top.style.setProperty("--my",cy+"px");
+  top.style.setProperty("--gx",(-dx*.04)+"px");top.style.setProperty("--gy",(-dy*.04)+"px");
+  if(stage)stage.style.transform=`translate(${dx*.015}px,${dy*.015}px)`;
+  raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(tick):0;};
+ top.addEventListener("pointermove",e=>{const r=top.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!top.classList.contains("live")){cx=tx;cy=ty;top.classList.add("live");}if(!raf)raf=requestAnimationFrame(tick);});
+ top.addEventListener("pointerleave",()=>top.classList.remove("live"));
+}
+const ok=(msg,good)=>{const o=$("ok");o.style.display="block";o.style.background=good?"#e7f5ec":"#fdecea";o.style.color=good?"#0e5a2f":"#8a1d15";o.textContent=msg;};
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if($("hp").value)return;
+ const name=$("name").value.trim(),email=$("email").value.trim();
+ if(!name||!/^\S+@\S+\.\S+$/.test(email)){ok("Please add your name and a valid work email.",false);return;}
+ const b=$("go");b.disabled=true;b.textContent="Sending…";
+ try{
+  const r=await fetch(`https://formsubmit.co/ajax/${EMAIL}`,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:`PermitCenter demo request: ${name}`,_template:"table",_captcha:"false",name,email,organization:$("org").value,role:$("role").value,message:$("msg").value})});
+  const j=await r.json().catch(()=>({}));
+  const msg=String(j.message||"");
+  if(/activat/i.test(msg)){ok("This form is still being set up. Please try again shortly.",false);console.log("FormSubmit:",msg);return;}
+  if(!r.ok||String(j.success)!=="true")throw new Error(msg||("HTTP "+r.status));
+  ok(`Thanks, ${name}. We got your request and will be in touch soon.`,true);
+  $("f").reset();
+ }catch(err){
+  console.log("Demo form:",err&&err.message);
+  ok("Something went wrong. Please try again in a moment.",false);
+ }finally{b.disabled=false;b.textContent="Request a demo";}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not(#hp),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
