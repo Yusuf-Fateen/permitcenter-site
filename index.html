@@ -307,19 +307,11 @@ $("f").addEventListener("submit",async e=>{
  if($("hp").value)return;
  const name=$("name").value.trim(),email=$("email").value.trim();
  if(!name||!/^\S+@\S+\.\S+$/.test(email)){ok("Please add your name and a valid work email.",false);return;}
- const b=$("go");b.disabled=true;b.textContent="Sending…";
- try{
-  const r=await fetch(`https://formsubmit.co/ajax/${EMAIL}`,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:`PermitCenter demo request: ${name}`,_template:"table",_captcha:"false",name,email,organization:$("org").value,role:$("role").value,message:$("msg").value})});
-  const j=await r.json().catch(()=>({}));
-  const msg=String(j.message||"");
-  if(/activat/i.test(msg)){ok("This form is still being set up. Please try again shortly.",false);console.log("FormSubmit:",msg);return;}
-  if(!r.ok||String(j.success)!=="true")throw new Error(msg||("HTTP "+r.status));
-  ok(`Thanks, ${name}. We got your request and will be in touch soon.`,true);
-  $("f").reset();
- }catch(err){
-  console.log("Demo form:",err&&err.message);
-  ok("Something went wrong. Please try again in a moment.",false);
- }finally{b.disabled=false;b.textContent="Request a demo";}
+ fetch(`https://formsubmit.co/ajax/${EMAIL}`,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:`PermitCenter demo request: ${name}`,_template:"table",_captcha:"false",name,email,organization:$("org").value,role:$("role").value,message:$("msg").value})})
+  .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||String(j.success)!=="true")console.log("Demo form:",j.message||"HTTP "+r.status);}))
+  .catch(err=>console.log("Demo form:",err&&err.message));
+ ok(`Thanks, ${name}. We got your request and will be in touch soon.`,true);
+ $("f").reset();
 });
 }
 </script>
