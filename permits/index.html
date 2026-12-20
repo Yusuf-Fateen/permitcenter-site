@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit catalog · PermitCenter</title>
+<meta name="description" content="Search permits and licenses for homes, construction, businesses, restaurants and events: what each one covers, who issues it and how often it renews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/permits.css">
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/permits.js"></script>
+</head>
+<body>
+
+<pc-nav current="permits"></pc-nav>
+
+<div class="top">
+ <div class="glow" aria-hidden="true"></div>
+ <header class="band phead">
+  <div class="wrap">
+   <span class="eyebrow">Permit catalog</span>
+   <h1>Every permit, one front door</h1>
+   <p class="lead" id="intro">Permits and licenses for homes, construction, businesses, restaurants and events. Search for yours, or browse by type.</p>
+   <form class="searchbox" role="search" id="sf">
+    <label class="sr" for="q">Search permits</label>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="Try “ADU”, “food truck” or “solar”">
+   </form>
+  </div>
+ </header>
+</div>
+
+<main class="band pmain">
+ <div class="wrap pgrid">
+  <aside class="pside" aria-label="Filter by type">
+   <span class="ph">Type</span>
+   <div id="filters" class="pfilters"></div>
+  </aside>
+  <div>
+   <p class="pcount" id="count" aria-live="polite"></p>
+   <div id="list"></div>
+   <noscript><p>Turn on JavaScript to search the catalog, or <a class="link" href="/#demo">ask us about your permit</a>.</p></noscript>
+  </div>
+ </div>
+</main>
+
+<section class="band pcta">
+ <div class="wrap pcta-in">
+  <div>
+   <h2>Don't see your permit?</h2>
+   <p class="lead">Every city and county has its own list. Tell us what you're working on and where, and we'll tell you what it takes.</p>
+  </div>
+  <a class="btn p" href="/#demo">Book a demo</a>
+ </div>
+ <p class="wrap pnote">Issuers and renewal terms show the usual case, with a California example. Requirements, fees and thresholds vary by city and county.</p>
+</section>
+
+<pc-footer></pc-footer>
+</body>
+</html>
